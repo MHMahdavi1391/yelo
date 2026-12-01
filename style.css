@@ -1449,3 +1449,161 @@ body:has(.display-mode.active)::-webkit-scrollbar {
   .full-player .full-controls button,
   .full-player .full-actions button { transition: none; }
 }
+
+
+/* YELO site-wide color system — one restrained purple-to-cyan identity */
+:root {
+  --yelo-purple: #652da6;
+  --yelo-purple-mid: #5d53b1;
+  --yelo-blue: #5775b8;
+  --yelo-sky: #5099c5;
+  --yelo-teal: #47b8cb;
+  --yelo-cyan: #43d2d4;
+  --yelo-accent: #65bfd0;
+  --yelo-accent-strong: #5099c5;
+  --yelo-accent-soft: rgba(80,153,197,.14);
+  --yelo-accent-border: rgba(87,153,197,.34);
+  --yelo-surface: rgba(255,255,255,.055);
+  --yelo-surface-hover: rgba(87,117,184,.14);
+  --yelo-text-muted: rgba(232,230,243,.62);
+}
+
+/* Remove the old warm/yellow ambient cast from the site background. */
+.bg-blur {
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(101,45,166,.17), transparent 49%),
+    radial-gradient(ellipse at 86% 82%, rgba(67,210,212,.105), transparent 48%),
+    #0a0a0f;
+}
+
+/* Navigation and selected states */
+.tab-indicator {
+  background: linear-gradient(110deg, #652da6, #5099c5 62%, #43d2d4);
+}
+.tab.active { color: #fff; }
+.tab:not(.active):hover { color: #d9d4ed; }
+.search-wrap:focus-within {
+  border-color: rgba(80,153,197,.48);
+  box-shadow: 0 0 0 3px rgba(80,153,197,.11);
+}
+.search-wrap i { color: #82cbd6; }
+
+/* Shared interactive controls: neutral glass by default, brand tint on interaction. */
+button, .artist-back, .footer-links a {
+  transition:
+    color .2s ease,
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline-color: #69c5d3;
+}
+.song-row:hover, .feed-card:hover, .song-card:hover, .artist-card:hover {
+  border-color: rgba(80,153,197,.22);
+}
+.artist-back:hover,
+.footer-links a:hover {
+  color: #fff;
+  border-color: rgba(80,153,197,.38);
+  background: rgba(80,153,197,.13);
+}
+
+/* Playback controls */
+.mini-controls button,
+.full-actions button,
+.display-controls button,
+.float-controls button {
+  background-color: rgba(255,255,255,.075);
+}
+.mini-controls button:hover,
+.full-actions button:hover,
+.display-controls button:hover,
+.float-controls button:hover {
+  background-color: rgba(80,153,197,.17);
+  color: #fff;
+}
+.mini-controls .play,
+.full-controls .play,
+.float-controls .play {
+  color: #fff;
+  background: #5099c5;
+  box-shadow: 0 5px 18px rgba(80,153,197,.22);
+}
+.mini-controls .play:hover,
+.full-controls .play:hover,
+.float-controls .play:hover {
+  color: #fff;
+  background: #5dadd0;
+}
+.full-controls .mode-btn.active {
+  color: #79d4dc;
+  background: rgba(67,210,212,.12);
+  border-color: rgba(67,210,212,.2);
+}
+#miniLike.active, .favorite-btn.active, #displayLike.active {
+  color: #ff6685 !important;
+}
+.volume-control input { accent-color: #65bfd0; }
+
+/* Seek bars and empty artwork placeholders use the same accent family. */
+.fill {
+  background: linear-gradient(90deg, #652da6, #5099c5 58%, #43d2d4);
+}
+#progressBar .fill::after {
+  background: #e8fbff;
+  box-shadow: 0 0 0 3px rgba(80,153,197,.18), 0 0 10px rgba(67,210,212,.3);
+}
+#progressBar:focus-visible { outline-color: #69c5d3; }
+.cover-art {
+  background: linear-gradient(145deg, rgba(101,45,166,.15), rgba(67,210,212,.055));
+}
+.cover-note { color: #70cbd7; filter: drop-shadow(0 3px 12px rgba(67,210,212,.16)); }
+.mini-cover.cover-placeholder,
+.full-cover.cover-placeholder,
+#displayCover.cover-placeholder {
+  background: linear-gradient(145deg, rgba(101,45,166,.17), rgba(67,210,212,.075));
+  color: #70cbd7;
+}
+.mini-player.empty .mini-cover { background: rgba(101,45,166,.14); }
+
+/* Forms, requests and other primary actions */
+.song-request-trigger {
+  border-color: rgba(80,153,197,.3);
+  background: rgba(80,153,197,.12);
+}
+.song-request-trigger:hover {
+  border-color: rgba(67,210,212,.42);
+  background: rgba(80,153,197,.19);
+}
+.song-request-icon {
+  color: #80d5dc;
+  background: rgba(80,153,197,.15);
+}
+.song-request-kicker { color: #80d5dc; }
+.song-request-field input:focus {
+  border-color: #65bfd0;
+  box-shadow: 0 0 0 3px rgba(80,153,197,.15);
+}
+.song-request-submit {
+  background: linear-gradient(105deg, #652da6, #5099c5 62%, #43b9cb);
+}
+.home-eyebrow, .home-pick-tag, .home-more-button i { color: #80d5dc; }
+.home-pick-tag:not(.top-pick) {
+  border-color: rgba(80,153,197,.25);
+  background: rgba(80,153,197,.09);
+}
+.home-more-button {
+  border-color: rgba(80,153,197,.3);
+  background: rgba(80,153,197,.12);
+}
+.home-more-button:hover {
+  border-color: rgba(67,210,212,.48);
+  background: rgba(80,153,197,.19);
+}
+
+/* Keep the metallic gold TOP PICK badge as its intentional special label. */
+@media (prefers-reduced-motion: reduce) {
+  button, .artist-back, .footer-links a { transition: none; }
+}
