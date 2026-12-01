@@ -1782,3 +1782,59 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .full-player .full-actions { margin-bottom: 8px; }
   .full-player .progress { margin-bottom: 14px; }
 }
+
+
+/* Full player layout refinement — vertically balanced on phones, composed on desktop */
+@media (max-width: 899px) {
+  .full-player {
+    min-height: 100dvh;
+    height: 100%;
+    justify-content: center;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(26px, env(safe-area-inset-bottom));
+  }
+  .full-player .full-topbar {
+    margin-bottom: clamp(14px, 2.4vh, 24px);
+  }
+  .full-player .full-artwork {
+    width: min(76vw, 360px);
+    margin-bottom: clamp(20px, 3vh, 28px);
+  }
+  .full-player .full-meta { margin-bottom: clamp(12px, 2vh, 18px); }
+  .full-player .full-actions { margin-top: 2px; margin-bottom: clamp(12px, 2vh, 20px); }
+  .full-player .progress { margin-bottom: clamp(20px, 3vh, 30px); }
+  .full-player .full-controls { margin-bottom: 4px; }
+}
+@media (max-width: 899px) and (max-height: 740px) {
+  .full-player { justify-content: flex-start; }
+  .full-player .full-topbar { margin-bottom: 10px; }
+  .full-player .full-artwork { width: min(58vw, 270px); margin-bottom: 12px; }
+  .full-player .full-meta { margin-bottom: 8px; }
+  .full-player .full-actions { min-height: 42px; margin-bottom: 8px; }
+  .full-player .full-actions button { width: 38px; height: 38px; }
+  .full-player .progress { margin-bottom: 12px; }
+  .full-player .full-controls button { width: 40px; height: 40px; }
+  .full-player .full-controls .play { width: 58px; height: 58px; }
+}
+@media (min-width: 900px) {
+  .full-player {
+    min-height: 100dvh;
+    grid-template-columns: minmax(320px, 440px) minmax(340px, 500px);
+    column-gap: clamp(48px, 7vw, 112px);
+    padding: clamp(48px, 7vh, 76px) clamp(48px, 6vw, 96px);
+  }
+  .full-player .full-topbar { margin-bottom: clamp(24px, 4vh, 38px); }
+  .full-player .full-artwork { width: min(36vw, 440px); }
+  .full-player .full-meta { margin-bottom: 20px; }
+  .full-player .full-actions { margin-bottom: 24px; }
+  .full-player .progress { margin-bottom: 30px; }
+  .full-player .full-controls .play { width: 72px; height: 72px; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .full-player { padding-top: 30px; padding-bottom: 30px; }
+  .full-player .full-topbar { margin-bottom: 14px; }
+  .full-player .full-artwork { width: min(30vw, 330px); }
+  .full-player .full-meta { margin-bottom: 10px; }
+  .full-player .full-actions { margin-bottom: 12px; }
+  .full-player .progress { margin-bottom: 16px; }
+}
