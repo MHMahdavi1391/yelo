@@ -434,7 +434,8 @@
     const profile = getRecommendationProfile();
     const scored = songs.map(song => ({ song, score: scoreRecommendation(song, profile) }));
     const byScore = (a, b) => b.score - a.score || a.song.title.localeCompare(b.song.title);
-    const ranked = scored.slice().sort(byScore).map(item => item.song);
+    const dayKey = new Date().toISOString().slice(0, 10);
+    const ranked = scored.slice().sort((a, b) => byScore(a, b) || recommendationHash(dayKey + a.song.id) - recommendationHash(dayKey + b.song.id)).map(item => item.song);
     const likedArtists = [...profile.artistScores.entries()]
       .sort((a, b) => b[1] - a[1]).map(([artist]) => artist);
     const favoriteSongs = songs.filter(song => favorites.includes(song.id));
