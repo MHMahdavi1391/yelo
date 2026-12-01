@@ -1,37 +1,39 @@
-name: Auto library
-
+name: Build library
 on:
   push:
-    branches: [main]
-    paths:
-      - "music/**"
-      - "picture/**"
-      - "scripts/build-library.py"
-      - ".github/workflows/build-library.yml"
+    paths: ["music/**"]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install audio tag reader
-        run: pip install mutagen
-      - name: Build library.json from folders
-        run: python scripts/build-library.py
-      - name: Commit library.json
+      - name: Generate library.json
+        run: |
+          python3 - << 'PY'
+          import json, os, re
+          from pathlib import Path
+          music = Path("music")
+          songs = []
+          for f in sorted(music.glob("*.mp3")):
+              name = f.stem
+              parts = re.split(r"\s+-\s+", name, maxsplit=1)
+              artist = parts[0].strip() if len(parts) > 1 else "Unknown"
+              title = parts[1].strip() if len(parts) > 1 else name
+              songs.append({
+                  "id": re.sub(r"[^a-z0-9]", "", name.lower()),
+                  "title": title,
+                  "artist": artist,
+                  "music": str(f).replace("\\", "/"),
+                  "cover": "logo.jpg"
+              })
+          Path("library.json").write_text(json.dumps(songs, indent=2, ensure_ascii=False))
+          print(f"Generated {len(songs)} songs")
+          PY
+      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add library.json picture/_embedded
-          if git diff --cached --quiet; then
-            echo "library.json unchanged"
-          else
-            git commit -m "chore: rebuild library.json from music and picture folders"
-            git push
-          fi
+          git add library.json
+          git diff --cached --quiet || git commit -m "chore: update library.json" && git push
