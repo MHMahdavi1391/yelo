@@ -594,14 +594,15 @@
 
     function loadSongs() {
         fetch('library.json?t=' + Date.now()).then(function (r) {
-            if (!r.ok) throw new Error('library.json failed');
+            if (!r.ok) throw new Error('HTTP ' + r.status);
             return r.json();
         }).then(function (data) {
             allSongs = Array.isArray(data) ? data : [];
+            console.log('Loaded songs:', allSongs.length);
             hydrateCovers(allSongs);
             renderCurrentView();
         }).catch(function (err) {
-            console.warn('loadSongs error', err);
+            console.warn('loadSongs error:', err);
             allSongs = [];
             renderCurrentView();
         });

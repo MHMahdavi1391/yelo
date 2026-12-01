@@ -72,10 +72,12 @@ def parse_song(fname: str):
     key = norm(cleaned)
     if key in KNOWN:
         return KNOWN[key]
-    parts = re.split(r"\s+-\s*", cleaned, maxsplit=1)
-    if len(parts) == 2 and parts[0] and parts[1]:
-        artist = parts[0].replace("E-d Sheeran", "Ed Sheeran").replace("E-d sheeran", "Ed Sheeran")
-        return title_case(artist), title_case(parts[1])
+    # Better split on " - " (with spaces around dash) to avoid issues like "Shadmehr-"
+    parts = re.split(r"\s+-\s+", cleaned, maxsplit=1)
+    if len(parts) == 2 and parts[0].strip() and parts[1].strip():
+        artist = parts[0].strip().replace("E-d Sheeran", "Ed Sheeran").replace("E-d sheeran", "Ed Sheeran")
+        title = parts[1].strip()
+        return title_case(artist), title_case(title)
     bits = cleaned.split("-")
     if len(bits) >= 4 and " " not in cleaned:
         return title_case(" ".join(bits[:2])), title_case(" ".join(bits[2:]))
