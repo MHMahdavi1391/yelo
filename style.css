@@ -975,3 +975,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 /* Floating player typography: consistent, crisp and readable at compact sizes */
+
+/* Shared album-reactive gradient background for the mini-player on every device. */
+.mini-player {
+  --cover-color-1: rgba(100,120,190,.72);
+  --cover-color-2: rgba(150,90,170,.62);
+  --cover-color-3: rgba(60,150,150,.58);
+  background:
+    radial-gradient(ellipse at 18% 28%, var(--cover-color-1), transparent 68%),
+    radial-gradient(ellipse at 78% 24%, var(--cover-color-2), transparent 72%),
+    radial-gradient(ellipse at 55% 82%, var(--cover-color-3), transparent 72%),
+    rgba(8, 8, 14, .72);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 32px rgba(0,0,0,.4);
+}
