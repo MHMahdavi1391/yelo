@@ -1938,3 +1938,69 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .full-player .full-actions { margin-bottom: 10px; }
   .full-player .progress { margin-bottom: 14px; }
 }
+
+
+/* Full player v2: explicit device layouts; grid avoids flex vertical drift */
+.full-player {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: grid !important;
+  align-items: center;
+  justify-items: center;
+}
+@media (max-width: 899px), (pointer: coarse) and (max-width: 1024px) {
+  .full-player {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto auto;
+    grid-template-areas: "top" "art" "meta" "actions" "progress" "controls";
+    align-content: center;
+    justify-content: stretch;
+    row-gap: 0;
+    padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  }
+  .full-player .full-topbar { grid-area: top; }
+  .full-player .full-artwork { grid-area: art; width: min(74vw, 350px); aspect-ratio: 1; margin: 0 auto clamp(16px, 2.4vh, 24px); }
+  .full-player .full-meta { grid-area: meta; margin: 0 auto 10px; }
+  .full-player .full-actions { grid-area: actions; margin: 4px auto 10px; }
+  .full-player .progress { grid-area: progress; margin: 0 auto 18px; }
+  .full-player .full-controls { grid-area: controls; margin: 0 auto; }
+}
+@media (max-width: 899px) and (max-height: 760px) {
+  .full-player { align-content: start; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .full-player .full-topbar { margin-bottom: 8px; }
+  .full-player .full-artwork { width: min(56vw, 250px); margin-bottom: 10px; }
+  .full-player .full-meta { margin-bottom: 6px; }
+  .full-player .full-actions { min-height: 38px; margin: 2px auto 6px; }
+  .full-player .full-actions button { width: 36px; height: 36px; }
+  .full-player .progress { margin-bottom: 10px; }
+  .full-player .full-controls button { width: 40px; height: 40px; }
+  .full-player .full-controls .play { width: 56px; height: 56px; }
+}
+@media (min-width: 900px) and (pointer: fine) {
+  .full-player {
+    grid-template-columns: minmax(320px, 440px) minmax(360px, 500px);
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas: "top top" "art meta" "art actions" "art progress" "art controls";
+    align-content: center; justify-content: center; align-items: center; justify-items: stretch;
+    column-gap: clamp(44px, 6vw, 96px); row-gap: 0;
+    padding: clamp(36px, 6vh, 68px) clamp(36px, 5vw, 80px);
+  }
+  .full-player .full-topbar { grid-area: top; width: 100%; margin: 0 auto 24px; }
+  .full-player .full-artwork { grid-area: art; width: min(34vw, 440px); margin: 0; align-self: center; }
+  .full-player .full-meta { grid-area: meta; width: 100%; margin: 0 0 18px; }
+  .full-player .full-actions { grid-area: actions; width: 100%; margin: 0 0 20px; }
+  .full-player .progress { grid-area: progress; width: 100%; margin: 0 0 26px; }
+  .full-player .full-controls { grid-area: controls; width: 100%; margin: 0; }
+}
+@media (min-width: 900px) and (pointer: fine) and (max-height: 760px) {
+  .full-player { padding-top: 24px; padding-bottom: 24px; }
+  .full-player .full-topbar { margin-bottom: 12px; }
+  .full-player .full-artwork { width: min(28vw, 320px); }
+  .full-player .full-meta { margin-bottom: 8px; }
+  .full-player .full-actions { margin-bottom: 10px; }
+  .full-player .progress { margin-bottom: 14px; }
+}
