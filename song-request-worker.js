@@ -51,7 +51,7 @@ export default {
     }
 
     const message = "🎵 YELO — Song Request\n\nSong: " + song + "\nArtist: " + artist + "\nSource: YELO website";
-    const endpoint = "https://eitaayar.ir/api/" + encodeURIComponent(env.EITA_BOT_TOKEN) +
+    const endpoint = "https://eitaayar.ir/api/" + env.EITA_BOT_TOKEN +
       "/sendMessage?chat_id=" + encodeURIComponent(env.EITA_CHAT_ID) +
       "&text=" + encodeURIComponent(message);
 
