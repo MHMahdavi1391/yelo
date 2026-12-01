@@ -376,8 +376,8 @@
             audio.addEventListener('timeupdate', onTimeUpdate);
             audio.addEventListener('ended', onEnded);
             audio.addEventListener('loadedmetadata', onLoadedMeta);
-            audio.addEventListener('play', function () { isPlaying = true; updatePlayButtons(); });
-            audio.addEventListener('pause', function () { isPlaying = false; updatePlayButtons(); });
+            audio.addEventListener('play', function () { isPlaying = true; updatePlayButtons(); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; });
+            audio.addEventListener('pause', function () { isPlaying = false; updatePlayButtons(); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; });
         }
         return audio;
     }
@@ -554,15 +554,35 @@
 
     function updateMediaSession(song) {
         if (!('mediaSession' in navigator) || !song) return;
-        navigator.mediaSession.metadata = new MediaMetadata({
-            title: song.title || 'Unknown',
-            artist: song.artist || 'Unknown',
-            artwork: [{ src: song.cover || '', sizes: '512x512', type: 'image/jpeg' }]
-        });
-        navigator.mediaSession.setActionHandler('play', function () { if (audio) audio.play().catch(function () {}); });
-        navigator.mediaSession.setActionHandler('pause', function () { if (audio) audio.pause(); });
-        navigator.mediaSession.setActionHandler('previoustrack', playPrev);
-        navigator.mediaSession.setActionHandler('nexttrack', playNext);
+        var artwork = [];
+        var cover = song.cover || '';
+        if (cover) {
+            artwork.push({ src: cover, sizes: '512x512', type: 'image/jpeg' });
+            artwork.push({ src: cover, sizes: '256x256', type: 'image/jpeg' });
+            artwork.push({ src: cover, sizes: '128x128', type: 'image/jpeg' });
+        }
+        try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+                title: song.title || 'Unknown',
+                artist: song.artist || 'Unknown',
+                album: 'YELO Music',
+                artwork: artwork
+            });
+        } catch (e) { console.warn('MediaMetadata error', e); }
+        // Set handlers only once
+        if (!window._yeloMediaHandlersSet) {
+            navigator.mediaSession.setActionHandler('play', function () { if (audio) audio.play().catch(function(){}); });
+            navigator.mediaSession.setActionHandler('pause', function () { if (audio) audio.pause(); });
+            navigator.mediaSession.setActionHandler('previoustrack', playPrev);
+            navigator.mediaSession.setActionHandler('nexttrack', playNext);
+            navigator.mediaSession.setActionHandler('seekbackward', function (d) { if (audio) audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 10)); });
+            navigator.mediaSession.setActionHandler('seekforward', function (d) { if (audio) audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + (d.seekOffset || 10)); });
+            window._yeloMediaHandlersSet = true;
+        }
+        // Update playback state
+        if (audio) {
+            navigator.mediaSession.playbackState = audio.paused ? 'paused' : 'playing';
+        }
     }
 
     var AUDIO_EXT = /\.(mp3|wav|flac|m4a|ogg|aac|wma|opus)$/i;
@@ -599,7 +619,7 @@
         }).then(function (data) {
             allSongs = Array.isArray(data) ? data : [];
             console.log('Loaded songs:', allSongs.length);
-            hydrateCovers(allSongs);
+            hydrateCovers(allSongs); // extract embedded covers from audio files
             renderCurrentView();
         }).catch(function (err) {
             console.warn('loadSongs error:', err);
