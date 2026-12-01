@@ -687,7 +687,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 /* Display Mode polish: lightweight entry, correctly sized controls and idle hiding */
 .display-mode {
   transform: none;
-  transition: opacity .18s ease;
+  transition:
+    opacity .18s ease,
+    --cover-color-1 1.25s ease,
+    --cover-color-2 1.45s ease,
+    --cover-color-3 1.65s ease;
   will-change: opacity;
 }
 .display-mode.active { transform: none; }
