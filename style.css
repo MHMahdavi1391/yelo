@@ -326,3 +326,128 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media(max-width:899px){#floatBtn{display:none!important}}
 /* Keep the album-reactive display gradient above the background paint layer */
 .display-mode::before,.display-mode::after{z-index:0}
+
+
+/* YELO artwork cards and player layout fixes */
+.feed-card .cover-art {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 150px;
+  flex: 0 0 auto;
+  border-radius: 0;
+}
+.feed-card .cover-art .cover-note {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+.feed-card .cover-art.has-cover .cover-art-image {
+  opacity: 1;
+}
+
+.display-mode {
+  padding: clamp(20px, 4vh, 52px) 20px max(112px, 14vh);
+}
+#displayCover {
+  width: min(55vw, 480px, 52vh);
+  height: min(55vw, 480px, 52vh);
+  flex: 0 1 auto;
+}
+.display-meta {
+  width: min(88vw, 760px);
+  max-width: calc(100% - 24px);
+  margin-top: clamp(14px, 2.4vh, 24px);
+  padding: 0 12px;
+  text-align: center;
+  overflow: hidden;
+}
+.display-meta h2 {
+  max-width: 100%;
+  font-size: clamp(1.05rem, 2.2vw, 2rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  max-height: 2.5em;
+  overflow: hidden;
+}
+.display-meta p {
+  max-width: 100%;
+  margin-top: 5px;
+  font-size: clamp(.8rem, 1.3vw, 1.05rem);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.display-controls {
+  bottom: max(28px, env(safe-area-inset-bottom));
+  max-width: calc(100% - 24px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-height: 600px) {
+  #displayCover { width: min(36vw, 300px, 42vh); height: min(36vw, 300px, 42vh); }
+  .display-meta { margin-top: 10px; }
+  .display-controls { bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
+/* Desktop mini-player collapses to artwork until hovered */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  #miniPlayer {
+    --cover-color-1: rgba(100,120,190,.72);
+    --cover-color-2: rgba(150,90,170,.62);
+    --cover-color-3: rgba(60,150,150,.58);
+    transition: width .28s ease, height .28s ease, padding .28s ease,
+      background .28s ease, border-radius .28s ease, box-shadow .28s ease;
+  }
+  #miniPlayer:not(:hover):not(:focus-within) {
+    width: 84px;
+    height: 84px;
+    min-height: 84px;
+    padding: 10px;
+    gap: 0;
+    overflow: hidden;
+    border-radius: 24px;
+    background:
+      radial-gradient(ellipse at 18% 28%, var(--cover-color-1), transparent 68%),
+      radial-gradient(ellipse at 78% 24%, var(--cover-color-2), transparent 72%),
+      radial-gradient(ellipse at 55% 82%, var(--cover-color-3), transparent 72%),
+      rgba(8, 8, 14, .72);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 10px 38px rgba(0,0,0,.4), 0 0 28px rgba(100,120,190,.18);
+    backdrop-filter: blur(18px);
+  }
+  #miniPlayer:not(:hover):not(:focus-within) .mini-cover {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+    margin: auto;
+    border-radius: 16px;
+    box-shadow: 0 0 30px var(--cover-color-1);
+  }
+  #miniPlayer:not(:hover):not(:focus-within) .mini-info,
+  #miniPlayer:not(:hover):not(:focus-within) .mini-controls,
+  #miniPlayer:not(:hover):not(:focus-within) #openFull {
+    display: none !important;
+  }
+  #miniPlayer:hover,
+  #miniPlayer:focus-within {
+    width: min(760px, calc(100% - 56px));
+    height: auto;
+    min-height: 76px;
+    padding: 10px 12px;
+    gap: 10px;
+    overflow: visible;
+    border-radius: 20px;
+    background: rgba(20,20,28,.88);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    backdrop-filter: blur(24px);
+  }
+  #miniPlayer:hover .mini-cover,
+  #miniPlayer:focus-within .mini-cover {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    margin: 0;
+    box-shadow: none;
+  }
+}
