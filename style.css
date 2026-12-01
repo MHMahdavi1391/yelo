@@ -842,3 +842,79 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 #progressBar .fill::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;border-radius:50%;background:#ffe14d;transform:translateY(-50%);box-shadow:0 0 8px rgba(255,225,77,.45)}
 #progressBar:focus-visible{outline:2px solid #ffe14d;border-radius:8px}
 #progressBar.seeking .fill::after{transform:translateY(-50%) scale(1.25)}
+
+
+/* Refined desktop mini-player morph: smooth, layered collapse/expand */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  #miniPlayer {
+    transform-origin: 100% 100%;
+    transition:
+      width .58s cubic-bezier(.2,.85,.2,1),
+      height .58s cubic-bezier(.2,.85,.2,1),
+      min-height .58s cubic-bezier(.2,.85,.2,1),
+      padding .48s cubic-bezier(.2,.85,.2,1),
+      gap .42s cubic-bezier(.2,.85,.2,1),
+      border-radius .48s cubic-bezier(.2,.85,.2,1),
+      background .5s ease,
+      box-shadow .5s ease,
+      border-color .4s ease;
+    will-change: width, height, border-radius;
+  }
+  #miniPlayer .mini-cover {
+    transition:
+      width .48s cubic-bezier(.2,.85,.2,1),
+      height .48s cubic-bezier(.2,.85,.2,1),
+      flex-basis .48s cubic-bezier(.2,.85,.2,1),
+      border-radius .42s ease,
+      transform .48s cubic-bezier(.2,.85,.2,1),
+      box-shadow .48s ease;
+  }
+  #miniPlayer .mini-info,
+  #miniPlayer .mini-controls,
+  #miniPlayer #openFull {
+    transition: opacity .2s ease, transform .38s cubic-bezier(.2,.85,.2,1);
+  }
+  #miniPlayer:not(:hover):not(:focus-within) .mini-info,
+  #miniPlayer:not(:hover):not(:focus-within) .mini-controls,
+  #miniPlayer:not(:hover):not(:focus-within) #openFull {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(12px) scale(.96);
+  }
+  #miniPlayer:not(:hover):not(:focus-within) .mini-info { display: block !important; }
+  #miniPlayer:hover .mini-info,
+  #miniPlayer:focus-within .mini-info,
+  #miniPlayer:hover .mini-controls,
+  #miniPlayer:focus-within .mini-controls,
+  #miniPlayer:hover #openFull,
+  #miniPlayer:focus-within #openFull {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    transition-delay: .12s;
+  }
+  #miniPlayer:not(:hover):not(:focus-within) .mini-cover {
+    transform: scale(.96);
+  }
+}
+
+/* Portrait phones only: lift track metadata clear of the display controls */
+@media (max-width: 640px) and (orientation: portrait) {
+  .display-mode .display-meta {
+    position: relative;
+    z-index: 2;
+    transform: translateY(- clamp(28px, 5dvh, 52px));
+    max-width: calc(100vw - 32px);
+    padding-inline: 8px;
+  }
+  .display-mode .display-meta h2,
+  .display-mode .display-meta p {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Floating player typography: consistent, crisp and readable at compact sizes */
