@@ -899,7 +899,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     visibility: hidden;
     pointer-events: none;
     transform: translateX(12px) scale(.96);
-    transition-delay: 3s;
+    /* Keep controls fully visible during the entire 3s hold.
+       Visibility switches only after opacity/transform have finished. */
+    transition:
+      opacity .2s ease 3s,
+      transform .38s cubic-bezier(.2,.85,.2,1) 3s,
+      visibility 0s linear 3s;
   }
   #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-info { display: block !important; }
   #miniPlayer:hover .mini-info,
