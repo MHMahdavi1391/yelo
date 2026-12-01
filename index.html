@@ -34,8 +34,16 @@
   <main id="content">
     <!-- Home feed -->
     <section id="view-home" class="view active">
-      <h2 class="section-title">Made for you</h2>
+      <div class="home-heading">
+        <span class="home-eyebrow"><i class="fas fa-sparkles" aria-hidden="true"></i> YOUR PERSONAL MIX</span>
+        <h2 class="section-title">Made for you</h2>
+        <p class="home-subtitle" id="homeSubtitle">A mix shaped around the music you enjoy.</p>
+      </div>
       <div class="feed-grid" id="homeFeed"></div>
+      <button class="home-more-button" id="homeMoreButton" type="button">
+        <span>Looking for more? Explore all songs</span>
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </button>
     </section>
     <!-- All songs -->
     <section id="view-all" class="view">
