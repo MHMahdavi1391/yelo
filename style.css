@@ -796,6 +796,30 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 
+/* Keep the mini-player volume slider on desktop hover-capable setups only. */
+@media (max-width: 899px), (hover: none), (pointer: coarse) {
+  .mini-volume { display: none !important; }
+}
+
+/* Tablet mini-player: give track metadata enough room without changing desktop behavior. */
+@media (min-width: 641px) and (max-width: 899px) {
+  .mini-player {
+    width: calc(100% - 32px);
+    gap: 8px;
+    padding: 9px 10px;
+  }
+  .mini-cover {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+  .mini-info { flex: 1 1 0; min-width: 0; }
+  .mini-controls { gap: 3px; flex-wrap: nowrap; }
+  .mini-controls button { width: 34px; height: 36px; }
+  .mini-controls .play { width: 38px; height: 38px; }
+  #miniLike, #openFull { width: 32px; height: 34px; }
+}
+
 /* Shared track-volume controls */
 .volume-control{display:inline-flex;align-items:center;gap:7px;min-width:0;color:rgba(255,255,255,.82);font-size:13px}
 .volume-control i{width:16px;text-align:center;flex:0 0 16px}
