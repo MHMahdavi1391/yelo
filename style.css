@@ -455,8 +455,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   #miniPlayer:hover,
   #miniPlayer:has(:focus-visible) {
     width: min(760px, calc(100% - 56px));
-    height: auto;
-    min-height: 76px;
+    height: 84px;
+    min-height: 84px;
     padding: 10px 12px;
     gap: 10px;
     overflow: visible;
