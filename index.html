@@ -82,10 +82,27 @@
 
   <!-- Full Player -->
   <div class="full-player" id="fullPlayer">
-    <button class="close-full" id="closeFull"><i class="fas fa-chevron-down"></i></button>
-    <div class="full-cover cover-placeholder" id="fullCover" aria-label="No track selected"><i class="fas fa-music"></i></div>
-    <h2 id="fullTitle">—</h2>
-    <p id="fullArtist">—</p>
+    <div class="full-topbar">
+      <button class="close-full" id="closeFull" aria-label="Close full player" title="Close player"><i class="fas fa-chevron-down"></i></button>
+      <span class="full-player-label">YELO <span>NOW PLAYING</span></span>
+      <span class="full-topbar-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="full-artwork">
+      <div class="full-cover cover-placeholder" id="fullCover" aria-label="No track selected"><i class="fas fa-music"></i></div>
+    </div>
+    <div class="full-meta">
+      <div class="full-track-copy">
+        <h2 id="fullTitle">—</h2>
+        <p id="fullArtist">—</p>
+      </div>
+      <button id="likeBtn" aria-label="Add to favorites" title="Add to favorites"><i class="far fa-heart"></i></button>
+    </div>
+    <div class="full-actions">
+      <button id="downloadBtn" aria-label="Download track" title="Download track"><i class="fas fa-download"></i></button>
+      <button id="displayBtn" aria-label="Display mode" title="Display mode"><i class="fas fa-tv"></i></button>
+      <button id="floatBtn" hidden aria-label="Floating player" title="Floating player"><i class="fas fa-clone"></i></button>
+      <label class="volume-control full-volume" title="Track volume"><i class="fas fa-volume-high" aria-hidden="true"></i><input id="fullVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Track volume"></label>
+    </div>
     <div class="progress">
       <span id="curTime">0:00</span>
       <div class="bar" id="progressBar" role="slider" tabindex="0" aria-label="Seek through track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="progressFill"></div></div>
@@ -97,13 +114,6 @@
       <button id="fullPlay" class="play" aria-label="Play or pause"><i class="fas fa-play"></i></button>
       <button id="fullNext" aria-label="Next track"><i class="fas fa-forward-step"></i></button>
       <button id="repeatBtn" class="mode-btn" aria-label="Repeat this track" aria-pressed="false" title="Repeat this track off"><i class="fas fa-repeat"></i></button>
-    </div>
-    <div class="full-actions">
-      <button id="likeBtn" aria-label="Add to favorites"><i class="fas fa-heart"></i></button>
-      <button id="downloadBtn" aria-label="Download track" title="Download track"><i class="fas fa-download"></i></button>
-      <button id="displayBtn" aria-label="Display mode"><i class="fas fa-tv"></i></button>
-      <button id="floatBtn" hidden aria-label="Floating player"><i class="fas fa-clone"></i></button>
-      <label class="volume-control full-volume" title="Track volume"><i class="fas fa-volume-high" aria-hidden="true"></i><input id="fullVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Track volume"></label>
     </div>
   </div>
 
