@@ -120,10 +120,44 @@
   <footer class="footer">
     <p>لیبل موسیقی FRAME Industries</p>
     <div class="footer-links">
-      <a href="https://t.me/Frame_TM" target="_blank"><i class="fab fa-telegram"></i> @Frame_TM</a>
-      <a href="https://mhmahdavi1391.github.io/frame/" target="_blank">→ FRAME Hub</a>
+      <a href="https://t.me/Frame_TM" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> @Frame_TM</a>
+      <a href="https://mhmahdavi1391.github.io/frame/" target="_blank" rel="noopener noreferrer">→ FRAME Hub</a>
     </div>
+    <button class="song-request-trigger" id="openSongRequest" type="button">
+      <i class="fas fa-music" aria-hidden="true"></i>
+      <span>Can't find the song you're looking for? Let us know and we'll add it for you.</span>
+    </button>
   </footer>
+
+  <div class="song-request-overlay" id="songRequestOverlay" hidden>
+    <section class="song-request-card" role="dialog" aria-modal="true" aria-labelledby="songRequestTitle" aria-describedby="songRequestDescription">
+      <button class="song-request-close" id="closeSongRequest" type="button" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="song-request-icon"><i class="fas fa-headphones-alt" aria-hidden="true"></i></div>
+      <p class="song-request-kicker">YELO MUSIC</p>
+      <h2 id="songRequestTitle">Request a song</h2>
+      <p class="song-request-description" id="songRequestDescription">Tell us which song you'd like to hear on YELO.</p>
+      <form id="songRequestForm" novalidate>
+        <label class="song-request-field" for="requestedSong">
+          <span>Song name</span>
+          <input id="requestedSong" name="song" type="text" maxlength="120" autocomplete="off" placeholder="Enter the song name" required>
+        </label>
+        <label class="song-request-field" for="requestedArtist">
+          <span>Artist name</span>
+          <input id="requestedArtist" name="artist" type="text" maxlength="100" autocomplete="off" placeholder="Enter the artist name" required>
+        </label>
+        <label class="song-request-honeypot" aria-hidden="true">Leave this field empty
+          <input id="requestWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </label>
+        <p class="song-request-status" id="songRequestStatus" role="status" aria-live="polite"></p>
+        <button class="song-request-submit" id="songRequestSubmit" type="submit">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          <span>Send request</span>
+        </button>
+      </form>
+    </section>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/jsmediatags@3.9.7/dist/jsmediatags.min.js"></script>
   <script src="script.js"></script>
