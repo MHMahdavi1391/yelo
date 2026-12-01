@@ -755,3 +755,42 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .display-mode, .display-mode .display-controls { transition: none; }
 }
+
+
+/* Portrait Display Mode: center artwork in its available area, away from controls */
+@media (orientation: portrait) {
+  .display-mode {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-content: stretch;
+    row-gap: clamp(8px, 1.8dvh, 16px);
+  }
+  .display-mode #displayCover,
+  .display-mode #displayCover.cover-placeholder {
+    width: min(72vw, 42dvh, 360px);
+    height: min(72vw, 42dvh, 360px);
+    align-self: center;
+    justify-self: center;
+  }
+}
+
+/* Bring back the ambient album gradient with a light GPU-friendly motion */
+.display-mode::before {
+  inset: -8%;
+  opacity: .68;
+  filter: none;
+  background:
+    radial-gradient(ellipse at 18% 24%, var(--cover-color-1), transparent 48%),
+    radial-gradient(ellipse at 82% 30%, var(--cover-color-2), transparent 50%),
+    radial-gradient(ellipse at 52% 86%, var(--cover-color-3), transparent 52%);
+  transform: translate3d(-2%, -1%, 0) scale(1.04);
+  animation: yeloAmbientDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes yeloAmbientDrift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1.04); }
+  50% { transform: translate3d(2%, 1.5%, 0) scale(1.08); }
+  100% { transform: translate3d(-1%, 2%, 0) scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .display-mode::before { animation: none; }
+}
