@@ -874,6 +874,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   #miniPlayer #openFull {
     transition: opacity .2s ease, transform .38s cubic-bezier(.2,.85,.2,1);
   }
+  /* Keep the expanded player open for three seconds after pointer exit. */
+  #miniPlayer:not(:hover):not(:focus-within) {
+    transition-delay: 3s;
+  }
+  #miniPlayer:not(:hover):not(:focus-within) .mini-cover {
+    transition-delay: 3s;
+  }
   #miniPlayer:not(:hover):not(:focus-within) .mini-info,
   #miniPlayer:not(:hover):not(:focus-within) .mini-controls,
   #miniPlayer:not(:hover):not(:focus-within) #openFull {
@@ -882,6 +889,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     visibility: hidden;
     pointer-events: none;
     transform: translateX(12px) scale(.96);
+    transition-delay: 2.75s;
   }
   #miniPlayer:not(:hover):not(:focus-within) .mini-info { display: block !important; }
   #miniPlayer:hover .mini-info,
@@ -905,7 +913,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .display-mode .display-meta {
     position: relative;
     z-index: 2;
-    transform: translateY(- clamp(28px, 5dvh, 52px));
+    transform: translateY(calc(-1 * clamp(28px, 5dvh, 52px)));
     max-width: calc(100vw - 32px);
     padding-inline: 8px;
   }
