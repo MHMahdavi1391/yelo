@@ -320,3 +320,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .artist-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .artist-card .info { padding:11px 12px 13px; }
 }
+
+/* Document Picture-in-Picture availability: only reveal the launcher on capable desktops */
+#floatBtn[hidden]{display:none!important}
+@media(max-width:899px){#floatBtn{display:none!important}}
+/* Keep the album-reactive display gradient above the background paint layer */
+.display-mode::before,.display-mode::after{z-index:0}
