@@ -794,3 +794,27 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .display-mode::before { animation: none; }
 }
+
+
+/* Shared track-volume controls */
+.volume-control{display:inline-flex;align-items:center;gap:7px;min-width:0;color:rgba(255,255,255,.82);font-size:13px}
+.volume-control i{width:16px;text-align:center;flex:0 0 16px}
+.volume-control input{width:clamp(64px,9vw,104px);height:24px;margin:0;accent-color:#ffe14d;cursor:pointer;touch-action:pan-y}
+.volume-control input:focus-visible{outline:2px solid #ffe14d;outline-offset:3px;border-radius:8px}
+.mini-volume{padding:0 4px}
+.full-volume{margin-left:4px;padding:0 6px}
+.display-volume{padding:0 3px;gap:5px}
+.display-volume input{width:clamp(58px,10vw,92px)}
+@media(max-width:600px){
+  .mini-volume input{width:66px}
+  .mini-controls{gap:4px;flex-wrap:wrap}
+  .display-volume input{width:58px}
+}
+
+/* Drag-friendly seek bar: generous pointer/touch target and keyboard access */
+#progressBar.bar{position:relative;height:14px;min-width:60px;padding:4px 0;background:transparent;touch-action:none;cursor:ew-resize;outline-offset:4px}
+#progressBar.bar::before{content:"";position:absolute;left:0;right:0;top:4px;height:6px;border-radius:8px;background:rgba(255,255,255,.17)}
+#progressBar .fill{position:absolute;left:0;top:4px;height:6px;max-width:100%;pointer-events:none;z-index:1}
+#progressBar .fill::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;border-radius:50%;background:#ffe14d;transform:translateY(-50%);box-shadow:0 0 8px rgba(255,225,77,.45)}
+#progressBar:focus-visible{outline:2px solid #ffe14d;border-radius:8px}
+#progressBar.seeking .fill::after{transform:translateY(-50%) scale(1.25)}
