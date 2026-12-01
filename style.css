@@ -885,7 +885,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
       border-radius .48s cubic-bezier(.2,.85,.2,1),
       background .5s ease,
       box-shadow .5s ease,
-      border-color .4s ease;
+      border-color .4s ease,
+      --cover-color-1 1.25s ease,
+      --cover-color-2 1.45s ease,
+      --cover-color-3 1.65s ease;
     will-change: width, height, border-radius;
   }
   #miniPlayer .mini-cover {
@@ -914,7 +917,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
       background .5s ease 3s,
       box-shadow .5s ease 3s,
       border-color .4s ease 3s,
-      backdrop-filter .5s ease 3s;
+      backdrop-filter .5s ease 3s,
+      --cover-color-1 1.25s ease,
+      --cover-color-2 1.45s ease,
+      --cover-color-3 1.65s ease;
   }
   #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-cover {
     transition-delay: 3s;
