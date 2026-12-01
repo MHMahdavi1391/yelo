@@ -2060,3 +2060,139 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .home-shelf .feed-card .info { padding: 10px; }
   .home-shelf .feed-card .title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.4em; }
 }
+
+
+/* YELO full player v3 — spacious mobile artwork and independent desktop deck */
+.full-player {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 899px) {
+  .full-player {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content max-content max-content max-content max-content max-content;
+    grid-template-areas: "top" "art" "meta" "actions" "progress" "controls";
+    align-content: center !important;
+    justify-content: stretch;
+    justify-items: center;
+    align-items: center;
+    row-gap: 0;
+    padding:
+      max(14px, env(safe-area-inset-top))
+      max(20px, env(safe-area-inset-right))
+      max(24px, env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+  }
+  .full-player .full-topbar {
+    grid-area: top;
+    width: min(100%, 560px);
+    margin: 0 auto 22px;
+  }
+  .full-player .full-artwork {
+    grid-area: art;
+    width: min(88vw, 430px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto 26px;
+  }
+  .full-player .full-cover {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+  .full-player .full-meta {
+    grid-area: meta;
+    width: min(100%, 560px);
+    margin: 0 auto 18px;
+  }
+  .full-player .full-actions {
+    grid-area: actions;
+    width: min(100%, 560px);
+    min-height: 48px;
+    margin: 0 auto 20px;
+    justify-content: flex-start;
+  }
+  .full-player .full-actions button {
+    width: 44px;
+    height: 44px;
+  }
+  .full-player .progress {
+    grid-area: progress;
+    width: min(100%, 560px);
+    margin: 0 auto 28px;
+  }
+  .full-player .full-controls {
+    grid-area: controls;
+    width: min(100%, 560px);
+    margin: 0 auto;
+    justify-content: space-between;
+    gap: clamp(10px, 4vw, 24px);
+  }
+  .full-player .full-controls button {
+    width: 50px;
+    height: 50px;
+  }
+  .full-player .full-controls .play {
+    width: 72px;
+    height: 72px;
+  }
+}
+/* Compact only when the actual available phone viewport is short. */
+@media (max-width: 899px) and (max-height: 780px) {
+  .full-player { align-content: start !important; }
+  .full-player .full-topbar { margin-bottom: 12px; }
+  .full-player .full-artwork {
+    width: min(72vw, 320px);
+    margin-bottom: 16px;
+  }
+  .full-player .full-meta { margin-bottom: 10px; }
+  .full-player .full-actions { margin-bottom: 12px; }
+  .full-player .progress { margin-bottom: 16px; }
+  .full-player .full-controls button { width: 44px; height: 44px; }
+  .full-player .full-controls .play { width: 62px; height: 62px; }
+}
+@media (min-width: 900px) {
+  .full-player {
+    display: grid !important;
+    grid-template-columns: minmax(340px, 460px) minmax(380px, 520px);
+    grid-template-rows: max-content max-content max-content max-content max-content;
+    grid-template-areas:
+      "top top"
+      "art meta"
+      "art actions"
+      "art progress"
+      "art controls";
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-items: stretch;
+    column-gap: clamp(48px, 7vw, 108px);
+    row-gap: 0;
+    padding: clamp(36px, 6vh, 68px) clamp(36px, 5vw, 80px);
+  }
+  .full-player .full-topbar { grid-area: top; width: 100%; margin: 0 0 28px; }
+  .full-player .full-artwork {
+    grid-area: art;
+    width: min(36vw, 460px);
+    aspect-ratio: 1;
+    margin: 0;
+    align-self: center;
+  }
+  .full-player .full-meta { grid-area: meta; width: 100%; margin: 0 0 22px; }
+  .full-player .full-actions { grid-area: actions; width: 100%; margin: 0 0 24px; }
+  .full-player .progress { grid-area: progress; width: 100%; margin: 0 0 30px; }
+  .full-player .full-controls { grid-area: controls; width: 100%; margin: 0; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .full-player { padding-top: 24px; padding-bottom: 24px; }
+  .full-player .full-topbar { margin-bottom: 14px; }
+  .full-player .full-artwork { width: min(30vw, 340px); }
+  .full-player .full-meta { margin-bottom: 10px; }
+  .full-player .full-actions { margin-bottom: 12px; }
+  .full-player .progress { margin-bottom: 16px; }
+}
