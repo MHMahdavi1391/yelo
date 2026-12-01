@@ -1,3 +1,27 @@
+/* Interpolate sampled album-art colors instead of snapping between tracks. */
+@property --cover-color-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(100,120,190,.72);
+}
+@property --cover-color-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(150,90,170,.62);
+}
+@property --cover-color-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(60,150,150,.58);
+}
+#miniPlayer,
+.display-mode {
+  transition:
+    --cover-color-1 1.25s ease,
+    --cover-color-2 1.45s ease,
+    --cover-color-3 1.65s ease;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 * { box-sizing: border-box; margin: 0; padding: 0; }
 button, a, input { outline: none; -webkit-tap-highlight-color: transparent; }
@@ -437,7 +461,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     gap: 10px;
     overflow: visible;
     border-radius: 20px;
-    background: rgba(20,20,28,.88);
+    background:
+      radial-gradient(ellipse at 18% 28%, var(--cover-color-1), transparent 68%),
+      radial-gradient(ellipse at 78% 24%, var(--cover-color-2), transparent 72%),
+      radial-gradient(ellipse at 55% 82%, var(--cover-color-3), transparent 72%),
+      rgba(8, 8, 14, .72);
     border: 1px solid rgba(255,255,255,.12);
     box-shadow: 0 8px 32px rgba(0,0,0,.4);
     backdrop-filter: blur(24px);
@@ -904,7 +932,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     transition:
       opacity .2s ease 3s,
       transform .38s cubic-bezier(.2,.85,.2,1) 3s,
-      visibility 0s linear 3s;
+      visibility 0s linear 3.2s;
   }
   #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-info { display: block !important; }
   #miniPlayer:hover .mini-info,
