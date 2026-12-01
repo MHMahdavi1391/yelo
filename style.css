@@ -398,7 +398,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     transition: width .28s ease, height .28s ease, padding .28s ease,
       background .28s ease, border-radius .28s ease, box-shadow .28s ease;
   }
-  #miniPlayer:not(:hover):not(:focus-within) {
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) {
     width: 84px;
     height: 84px;
     min-height: 84px;
@@ -415,7 +415,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     box-shadow: 0 10px 38px rgba(0,0,0,.4), 0 0 28px rgba(100,120,190,.18);
     backdrop-filter: blur(18px);
   }
-  #miniPlayer:not(:hover):not(:focus-within) .mini-cover {
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-cover {
     width: 60px;
     height: 60px;
     flex: 0 0 60px;
@@ -423,13 +423,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     border-radius: 16px;
     box-shadow: 0 0 30px var(--cover-color-1);
   }
-  #miniPlayer:not(:hover):not(:focus-within) .mini-info,
-  #miniPlayer:not(:hover):not(:focus-within) .mini-controls,
-  #miniPlayer:not(:hover):not(:focus-within) #openFull {
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-info,
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-controls,
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) #openFull {
     display: none !important;
   }
   #miniPlayer:hover,
-  #miniPlayer:focus-within {
+  #miniPlayer:has(:focus-visible) {
     width: min(760px, calc(100% - 56px));
     height: auto;
     min-height: 76px;
@@ -443,7 +443,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     backdrop-filter: blur(24px);
   }
   #miniPlayer:hover .mini-cover,
-  #miniPlayer:focus-within .mini-cover {
+  #miniPlayer:has(:focus-visible) .mini-cover {
     width: 48px;
     height: 48px;
     flex: 0 0 48px;
@@ -875,7 +875,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     transition: opacity .2s ease, transform .38s cubic-bezier(.2,.85,.2,1);
   }
   /* Pointer exit: hold the complete expanded state unchanged for 3s, then collapse together. */
-  #miniPlayer:not(:hover):not(:focus-within) {
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) {
     transition:
       width .58s cubic-bezier(.2,.85,.2,1) 3s,
       height .58s cubic-bezier(.2,.85,.2,1) 3s,
@@ -888,12 +888,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
       border-color .4s ease 3s,
       backdrop-filter .5s ease 3s;
   }
-  #miniPlayer:not(:hover):not(:focus-within) .mini-cover {
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-cover {
     transition-delay: 3s;
   }
-  #miniPlayer:not(:hover):not(:focus-within) .mini-info,
-  #miniPlayer:not(:hover):not(:focus-within) .mini-controls,
-  #miniPlayer:not(:hover):not(:focus-within) #openFull {
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-info,
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-controls,
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) #openFull {
     display: flex !important;
     opacity: 0;
     visibility: hidden;
@@ -901,19 +901,19 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     transform: translateX(12px) scale(.96);
     transition-delay: 3s;
   }
-  #miniPlayer:not(:hover):not(:focus-within) .mini-info { display: block !important; }
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-info { display: block !important; }
   #miniPlayer:hover .mini-info,
-  #miniPlayer:focus-within .mini-info,
+  #miniPlayer:has(:focus-visible) .mini-info,
   #miniPlayer:hover .mini-controls,
-  #miniPlayer:focus-within .mini-controls,
+  #miniPlayer:has(:focus-visible) .mini-controls,
   #miniPlayer:hover #openFull,
-  #miniPlayer:focus-within #openFull {
+  #miniPlayer:has(:focus-visible) #openFull {
     opacity: 1;
     visibility: visible;
     transform: translateX(0) scale(1);
     transition-delay: .12s;
   }
-  #miniPlayer:not(:hover):not(:focus-within) .mini-cover {
+  #miniPlayer:not(:hover):not(:has(:focus-visible)) .mini-cover {
     transform: scale(.96);
   }
 }
