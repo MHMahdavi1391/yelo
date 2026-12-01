@@ -36,7 +36,7 @@ body::before {
   width: 64px;
   height: 64px;
   object-fit: contain;
-  border-radius: 0;
+  border-radius: 0 !important;
 }
 .search-wrapper { flex: 1; min-width: 200px; max-width: 480px; }
 .search-box {
@@ -101,9 +101,13 @@ body::before {
 }
 .tab-btn:hover { background: rgba(255,194,74,0.2); color: #241433; }
 .tab-btn.active {
-  background: linear-gradient(135deg, #ffc24a, #ff7a3c);
-  color: #2a1738;
+  background: linear-gradient(135deg, #ffc24a, #ff7a3c) !important;
+  color: #2a1738 !important;
   box-shadow: 0 4px 14px rgba(255,122,60,0.3);
+}
+.tab-btn:not(.active) {
+  background: transparent !important;
+  color: #5c4d6e !important;
 }
 
 /* Song Grid */
@@ -186,7 +190,7 @@ body::before {
 }
 .footer-note { max-width: 520px; margin: 0 auto 16px; color: #5c4d6e; font-size: 0.9rem; }
 .footer-content { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
-.footer-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 8px; }
+.footer-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 0 !important; }
 .footer-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .footer-social a, .back-link {
   display: inline-flex;
@@ -438,7 +442,7 @@ body::before {
   .logo-wrapper { text-align: center; }
   .logo-img { width: 72px; height: 72px; border-radius: 0; }
   .search-wrapper { max-width: none; }
-  .tabs { margin: 10px 0 16px; padding: 4px; border-radius: 16px; }
+  .tabs { margin: 10px 0 16px; padding: 4px; border-radius: 0; }
   .tab-btn { padding: 9px 14px; font-size: 0.84rem; flex: 1 0 auto; text-align: center; min-width: 72px; }
   .song-grid, .artist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .mini-player { width: calc(100% - 16px); bottom: 8px; padding: 8px 12px; }

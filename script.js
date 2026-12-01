@@ -593,14 +593,15 @@
     }
 
     function loadSongs() {
-        fetch('library.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (data) {
+        fetch('library.json?t=' + Date.now()).then(function (r) {
+            if (!r.ok) throw new Error('library.json failed');
+            return r.json();
+        }).then(function (data) {
             allSongs = Array.isArray(data) ? data : [];
-            if (!allSongs.length) {
-                // Fallback scan or empty
-            }
             hydrateCovers(allSongs);
             renderCurrentView();
-        }).catch(function () {
+        }).catch(function (err) {
+            console.warn('loadSongs error', err);
             allSongs = [];
             renderCurrentView();
         });
@@ -718,9 +719,9 @@
         });
     }
 
-    initTheme();
-    setVolume(volume);
-    loadSongs();
+    try { initTheme(); } catch (e) { console.warn(e); }
+    try { setVolume(volume); } catch (e) { console.warn(e); }
+    try { loadSongs(); } catch (e) { console.warn(e); }
 
     // ===== Floating Mini Player (Spotify-like, desktop) =====
     let floatPlayerEl = null;
