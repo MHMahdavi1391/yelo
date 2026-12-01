@@ -55,25 +55,30 @@
     });
   }
   function extractCover(url) {
-    return fetch(url, { headers: { Range: 'bytes=0-9' } }).then(r => r.arrayBuffer()).then(buf => {
+    return fetch(url, { headers: { Range: 'bytes=0-9' } }).then(r => r.ok || r.status === 206 ? r.arrayBuffer() : null).then(buf => {
+      if (!buf) return null;
       const h = new Uint8Array(buf);
-      if (h[0] !== 73 || h[1] !== 68 || h[2] !== 51) return null;
+      if (h.length < 10 || h[0] !== 73 || h[1] !== 68 || h[2] !== 51) return null;
       const size = ((h[6] & 127) << 21) | ((h[7] & 127) << 14) | ((h[8] & 127) << 7) | (h[9] & 127);
-      return fetch(url, { headers: { Range: 'bytes=0-' + Math.min(10 + size, 1500000) } }).then(r => r.arrayBuffer()).then(full => {
+      const total = Math.min(10 + size, 2000000);
+      return fetch(url, { headers: { Range: 'bytes=0-' + (total - 1) } }).then(r => r.ok || r.status === 206 ? r.arrayBuffer() : null).then(full => {
+        if (!full) return null;
         const b = new Uint8Array(full);
         let pos = 10;
-        while (pos + 10 < b.length) {
+        const end = Math.min(b.length, 10 + size);
+        while (pos + 10 < end) {
           const id = String.fromCharCode(b[pos], b[pos+1], b[pos+2], b[pos+3]);
-          if (id === 'APIC') {
-            const frameSize = (b[pos+4] << 24) | (b[pos+5] << 16) | (b[pos+6] << 8) | b[pos+7];
-            let i = pos + 11;
-            while (i < b.length && b[i]) i++;
-            i++;
-            if (b[i] === 0) i++;
-            const img = b.subarray(i, pos + 10 + frameSize);
-            return URL.createObjectURL(new Blob([img], { type: 'image/jpeg' }));
-          }
+          if (!/^[A-Z0-9]{4}$/.test(id)) break;
           const fs = (b[pos+4] << 24) | (b[pos+5] << 16) | (b[pos+6] << 8) | b[pos+7];
+          if (fs <= 0 || pos + 10 + fs > end) break;
+          if (id === 'APIC') {
+            let i = pos + 11;
+            while (i < b.length && b[i] !== 0) i++;
+            i++;
+            if (i < b.length && b[i] === 0) i++;
+            const img = b.subarray(i, pos + 10 + fs);
+            if (img.length > 100) return URL.createObjectURL(new Blob([img], { type: 'image/jpeg' }));
+          }
           pos += 10 + fs;
         }
         return null;
@@ -136,7 +141,7 @@
     updateUI();
     addRecent(song);
     updateMediaSession();
-    $('miniPlayer').style.display = 'flex';
+    $('miniPlayer').classList.remove('empty');
   }
   function togglePlay() {
     if (!current) return;
@@ -153,7 +158,15 @@
     localStorage.setItem('yelo_recent', JSON.stringify(recent));
   }
   function updateUI() {
-    if (!current) return;
+    if (!current) {
+      $('miniTitle').textContent = 'Nothing is playing';
+      $('miniArtist').textContent = 'Select a song to start';
+      $('miniCover').src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffe14d"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';
+      $('miniPlay').disabled = true;
+      $('openFull').disabled = true;
+      $('miniPlayer').classList.add('empty');
+      return;
+    }
     $('miniTitle').textContent = current.title;
     $('miniArtist').textContent = current.artist;
     $('miniCover').src = current.cover || 'logo.jpg';
@@ -167,6 +180,9 @@
     $('miniPlay').innerHTML = '<i class="fas ' + icon + '"></i>';
     $('fullPlay').innerHTML = '<i class="fas ' + icon + '"></i>';
     $('displayPlay').innerHTML = '<i class="fas ' + icon + '"></i>';
+    $('miniPlay').disabled = false;
+    $('openFull').disabled = false;
+    $('miniPlayer').classList.remove('empty');
   }
   function updateMediaSession() {
     if (!('mediaSession' in navigator) || !current) return;
@@ -238,5 +254,6 @@
 
   window.addEventListener('resize', updateIndicator);
   initTabs();
+  updateUI();
   loadLibrary();
 })();
