@@ -2242,3 +2242,15 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   box-shadow: 0 5px 18px rgba(80,153,197,.24);
 }
 .float-controls .play:hover { color: #fff; filter: brightness(1.12); }
+
+
+/* Display Mode primary action follows the YELO / Frame blue-cyan palette */
+.display-mode .display-controls #displayPlay {
+  background: linear-gradient(120deg, #5099c5 0%, #43b8cb 100%);
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(80,153,197,.30);
+}
+.display-mode .display-controls #displayPlay:hover {
+  background: linear-gradient(120deg, #5dadd0 0%, #55cbd3 100%);
+  color: #fff;
+}
