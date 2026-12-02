@@ -430,111 +430,87 @@
       freshness + textSimilarity - skipPenalty;
   }
   function getPersonalizedHomePicks() {
-    if (!songs.length) return { shelves: [], queue: [] };
+    if (!songs.length) return { picks: [], queue: [] };
     const profile = getRecommendationProfile();
-    const scored = songs.map(song => ({ song, score: scoreRecommendation(song, profile) }));
-    const byScore = (a, b) => b.score - a.score || a.song.title.localeCompare(b.song.title);
-    const dayKey = new Date().toISOString().slice(0, 10);
-    const ranked = scored.slice().sort((a, b) => byScore(a, b) || recommendationHash(dayKey + a.song.id) - recommendationHash(dayKey + b.song.id)).map(item => item.song);
+    const ranked = songs.map(song => ({ song, score: scoreRecommendation(song, profile) }))
+      .sort((a, b) => b.score - a.score ||
+        recommendationHash(new Date().toISOString().slice(0, 10) + a.song.id) -
+        recommendationHash(new Date().toISOString().slice(0, 10) + b.song.id))
+      .map(item => item.song);
+    const used = new Set();
+    const picks = [];
+    const add = (pool, tag, limit) => {
+      const sorted = pool.slice().sort((a, b) =>
+        scoreRecommendation(b, profile) - scoreRecommendation(a, profile));
+      for (const song of sorted) {
+        if (picks.filter(item => item.tag === tag).length >= limit) break;
+        if (!used.has(song.id)) {
+          used.add(song.id);
+          picks.push({ song, tag });
+        }
+      }
+    };
+
+    // One unmistakable editorial highlight.
+    add(ranked, 'TOP PICK', 1);
+
+    // OURS PICK favors artists and tracks already signaled by favorites/recent listening.
     const likedArtists = [...profile.artistScores.entries()]
       .sort((a, b) => b[1] - a[1]).map(([artist]) => artist);
-    const favoriteSongs = songs.filter(song => favorites.includes(song.id));
-    const artistMatches = likedArtists.length
-      ? songs.filter(song => likedArtists.includes(song.artist) && !favorites.includes(song.id))
-          .sort((a, b) => scoreRecommendation(b, profile) - scoreRecommendation(a, profile))
-      : [];
-    const recentSongs = recent.map(id => songs.find(song => song.id === id)).filter(Boolean).slice(0, 8);
-    const familiarIds = new Set([...favorites, ...recent]);
-    const freshPool = songs.filter(song => !familiarIds.has(song.id) &&
-      !likedArtists.includes(song.artist));
-    const freshPicks = stableRecommendationShuffle(freshPool, 'fresh').slice(0, 8);
-    const shelves = [];
-    const addShelf = (id, title, subtitle, tracks, tag) => {
-      const unique = [];
-      const seen = new Set();
-      tracks.forEach(song => {
-        if (song && !seen.has(song.id)) { unique.push(song); seen.add(song.id); }
-      });
-      if (unique.length) shelves.push({ id, title, subtitle, tracks: unique.slice(0, 8), tag });
-    };
-    addShelf('for-you', 'Picked for you', 'A ranked mix based on your listening habits', ranked, 'TOP PICK');
-    if (favoriteSongs.length) addShelf('favorites', 'Your favorites', 'The tracks you chose to keep close', favoriteSongs.slice().reverse(), 'SAVED');
-    if (artistMatches.length) addShelf('artist-radio', 'More from artists you love',
-      'More music from artists in your favorites and listening history', artistMatches, 'ARTIST MATCH');
-    if (recentSongs.length) addShelf('recent', 'Back in your rotation',
-      'Pick up where your recent listening left off', recentSongs, 'RECENT');
-    if (freshPicks.length) addShelf('discover', 'Explore beyond your usual picks',
-      'Less familiar artists from your own library', freshPicks, 'DISCOVER');
-    if (shelves.length < 3) {
-      const represented = new Set(shelves.flatMap(shelf => shelf.tracks.map(song => song.id)));
-      const alternatives = stableRecommendationShuffle(songs.filter(song => !represented.has(song.id)), 'alternatives');
-      addShelf('library-mix', 'A little more from your library',
-        'A rotating selection to keep your mix varied', alternatives, 'MIX');
-    }
-    const queue = [];
-    const queued = new Set();
-    shelves.forEach(shelf => shelf.tracks.forEach(song => {
-      if (!queued.has(song.id)) { queue.push(song); queued.add(song.id); }
-    }));
-    return { shelves, queue };
+    const oursPool = songs.filter(song =>
+      likedArtists.includes(song.artist) || favorites.includes(song.id)
+    );
+    add(oursPool, 'OURS PICK', 3);
+
+    // FOR YOUR MIX fills from the strongest remaining personalized matches,
+    // with unfamiliar tracks available when the profile is still sparse.
+    const mixPool = ranked.filter(song => !used.has(song.id));
+    add(mixPool, 'FOR YOUR MIX', 3);
+
+    const queue = picks.map(item => item.song);
+    return { picks, queue };
   }
   function renderHome() {
     const feed = $('homeFeed');
     if (!feed) return;
     feed.innerHTML = '';
-    const { shelves, queue } = getPersonalizedHomePicks();
-    if (!shelves.length) {
+    const { picks, queue } = getPersonalizedHomePicks();
+    if (!picks.length) {
       const empty = document.createElement('p');
       empty.className = 'home-empty';
       empty.textContent = songs.length ? 'Your mix is being refreshed. Check back in a moment.' : 'No music was found in the library yet.';
       feed.appendChild(empty);
       return;
     }
-    shelves.forEach((shelf, shelfIndex) => {
-      const section = document.createElement('section');
-      section.className = 'home-shelf';
-      section.dataset.shelf = shelf.id;
-      const heading = document.createElement('div');
-      heading.className = 'home-shelf-heading';
-      const copy = document.createElement('div');
-      const title = document.createElement('h3');
-      title.className = 'home-shelf-title';
-      title.textContent = shelf.title;
-      const subtitle = document.createElement('p');
-      subtitle.className = 'home-shelf-subtitle';
-      subtitle.textContent = shelf.subtitle;
-      copy.append(title, subtitle);
-      heading.appendChild(copy);
-      section.appendChild(heading);
-      const grid = document.createElement('div');
-      grid.className = 'feed-grid';
-      shelf.tracks.forEach((song, index) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'feed-card';
-        card.dataset.id = song.id;
-        card.setAttribute('aria-label', 'Play ' + song.title + ' by ' + song.artist);
-        card.appendChild(makeImage(song.cover, '', song.title));
-        const info = document.createElement('div');
-        info.className = 'info';
-        const title = document.createElement('div');
-        title.className = 'title';
-        title.textContent = song.title;
-        const artist = document.createElement('div');
-        artist.className = 'artist';
-        artist.textContent = song.artist;
-        const tag = document.createElement('span');
-        tag.className = 'home-pick-tag';
-        if (shelfIndex === 0 && index === 0) tag.classList.add('top-pick');
-        tag.textContent = shelf.tag;
-        info.append(title, artist, tag);
-        card.appendChild(info);
-        card.onclick = () => play(song, queue);
-        grid.appendChild(card);
-      });
-      section.appendChild(grid);
-      feed.appendChild(section);
+    const grid = document.createElement('div');
+    grid.className = 'feed-grid home-picks-grid';
+    picks.slice(0, 7).forEach(({ song, tag }) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'feed-card';
+      card.dataset.id = song.id;
+      card.setAttribute('aria-label', 'Play ' + song.title + ' by ' + song.artist);
+      card.appendChild(makeImage(song.cover, '', song.title));
+      const info = document.createElement('div');
+      info.className = 'info';
+      const title = document.createElement('div');
+      title.className = 'title';
+      title.textContent = song.title;
+      const artist = document.createElement('div');
+      artist.className = 'artist';
+      artist.textContent = song.artist;
+      const label = document.createElement('span');
+      label.className = 'home-pick-tag';
+      if (tag === 'TOP PICK') label.classList.add('top-pick');
+      else if (tag === 'OURS PICK') label.classList.add('ours-pick');
+      else label.classList.add('for-your-mix');
+      label.textContent = tag;
+      info.append(title, artist, label);
+      card.appendChild(info);
+      card.onclick = () => play(song, queue);
+      grid.appendChild(card);
     });
+    feed.appendChild(grid);
   }
   function renderList(container, list, queue = list) {
     container.innerHTML = '';
@@ -989,7 +965,7 @@
         *{box-sizing:border-box}
         html,body{width:100%;height:100%;margin:0;overflow:hidden}
         body{background:#101016;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px;font-weight:400;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-        .pip-shell{--cover-color-1:rgba(100,120,190,.72);--cover-color-2:rgba(150,90,170,.62);--cover-color-3:rgba(60,150,150,.58);
+        .pip-shell{--cover-color-1:rgba(101,45,166,.62);--cover-color-2:rgba(80,153,197,.56);--cover-color-3:rgba(67,210,212,.52);
           position:relative;isolation:isolate;width:100%;height:100%;container-type:size;display:grid;
           grid-template-columns:min(78cqh,42cqw,210px) minmax(0,1fr);gap:clamp(10px,2.4cqw,18px);
           align-items:center;padding:clamp(10px,3cqw,18px);background:#050509}
@@ -1002,25 +978,25 @@
         .pip-shell>*{position:relative;z-index:1}
         @keyframes pipCoverFlow{0%{transform:translate3d(-4%,-2%,0) scale(1.05)}50%{transform:translate3d(3%,4%,0) scale(1.18)}100%{transform:translate3d(-2%,3%,0) scale(1.1)}}
         .pip-cover-wrap{width:100%;aspect-ratio:1;min-width:0;position:relative;overflow:hidden;
-          border-radius:clamp(10px,3cqw,18px);background:linear-gradient(145deg,rgba(255,225,77,.18),rgba(255,255,255,.04));
+          border-radius:clamp(10px,3cqw,18px);background:linear-gradient(145deg,rgba(101,45,166,.28),rgba(67,210,212,.16));
           box-shadow:0 12px 35px rgba(0,0,0,.4)}
         .pip-cover{width:100%;height:100%;object-fit:cover;display:block}
-        .pip-note{position:absolute;inset:0;display:grid;place-items:center;color:#ffe14d;font-size:clamp(26px,8cqw,48px)}
+        .pip-note{position:absolute;inset:0;display:grid;place-items:center;color:#80d5dc;font-size:clamp(26px,8cqw,48px)}
         .pip-cover-wrap.has-cover .pip-note{display:none}
         .pip-side{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.8cqh,12px)}
-        .pip-brand{font-size:10px;letter-spacing:.16em;color:#ffe14d;font-weight:700}
+        .pip-brand{font-size:10px;letter-spacing:.16em;color:#80d5dc;font-weight:700}
         .pip-title,.pip-artist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .pip-title{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(14px,3.8cqw,20px);font-weight:700;letter-spacing:-.02em;line-height:1.3;color:#f7f8ff}
         .pip-artist{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(12px,2.8cqw,14px);font-weight:400;line-height:1.4;letter-spacing:0;color:rgba(235,238,248,.68)}
         .pip-controls{display:flex;align-items:center;gap:clamp(5px,1.5cqw,10px);flex-wrap:wrap}
         button{width:clamp(30px,8cqw,40px);height:clamp(30px,8cqw,40px);border:0;border-radius:50%;
           display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:14px}
-        button.play{background:#ffe14d;color:#151515;width:clamp(36px,9cqw,46px);height:clamp(36px,9cqw,46px)}
+        button.play{background:linear-gradient(120deg,#652da6,#5099c5,#43d2d4);color:#fff;width:clamp(36px,9cqw,46px);height:clamp(36px,9cqw,46px)}
         button.active{color:#ff6685}
 
         .pip-volume{display:flex;align-items:center;gap:6px;min-width:76px;color:#ddd;font-size:13px}
-        .pip-volume input{width:clamp(64px,18cqw,100px);height:22px;accent-color:#ffe14d;cursor:pointer}
-        .pip-volume input:focus-visible{outline:2px solid #ffe14d;outline-offset:3px;border-radius:8px}
+        .pip-volume input{width:clamp(64px,18cqw,100px);height:22px;accent-color:#65bfd0;cursor:pointer}
+        .pip-volume input:focus-visible{outline:2px solid #65bfd0;outline-offset:3px;border-radius:8px}
         .pip-state{font-size:10px;color:#777;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         @container (orientation:portrait){
           .pip-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;overflow:auto}
@@ -1081,7 +1057,7 @@
           shell.style.setProperty('--cover-color-3', 'rgba(' + b + ',' + r + ',' + g + ',.56)');
         } catch (error) { console.debug('PiP cover palette unavailable:', error); }
       };
-      byId('pipCover').onload = applyPipPalette;
+      // Floating Player keeps the fixed YELO brand palette instead of sampling album colors.
       const sync = () => {
         if (pip.closed) return;
         byId('pipTitle').textContent = current ? current.title : 'Nothing playing';
@@ -1102,9 +1078,9 @@
           cover.removeAttribute('src');
           wrap.classList.remove('has-cover');
           const shell = byId('pipShell');
-          shell.style.setProperty('--cover-color-1', 'rgba(100,120,190,.72)');
-          shell.style.setProperty('--cover-color-2', 'rgba(150,90,170,.62)');
-          shell.style.setProperty('--cover-color-3', 'rgba(60,150,150,.58)');
+          shell.style.setProperty('--cover-color-1', 'rgba(101,45,166,.62)');
+          shell.style.setProperty('--cover-color-2', 'rgba(80,153,197,.56)');
+          shell.style.setProperty('--cover-color-3', 'rgba(67,210,212,.52)');
         }
         byId('pipState').textContent = current ? (isPlaying ? 'Now playing · YELO' : 'Paused · YELO') : 'Always on top · YELO';
       };
