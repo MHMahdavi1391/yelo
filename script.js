@@ -946,7 +946,7 @@
   function isDesktopWithFinePointer() {
     const platform = navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || '';
     const desktopPlatform = /win|mac|linux|cros/i.test(platform);
-    const finePointer = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)').matches : desktopPlatform;
+    const finePointer = window.matchMedia ? window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches : desktopPlatform;
     return desktopPlatform && finePointer;
   }
   function isDesktopWithFloatingSupport() {

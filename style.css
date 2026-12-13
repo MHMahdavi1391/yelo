@@ -2258,7 +2258,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 /* Desktop mini-player floating-window shortcut; never shown on touch/mobile layouts. */
 #miniFloatBtn[hidden] { display: none !important; }
-@media (max-width: 899px), (pointer: coarse) and (max-width: 1024px) {
+@media (max-width: 899px) {
   #miniFloatBtn { display: none !important; }
 }
 @media (min-width: 900px) and (pointer: fine) {
