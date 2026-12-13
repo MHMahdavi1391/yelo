@@ -2254,3 +2254,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: linear-gradient(120deg, #5dadd0 0%, #55cbd3 100%);
   color: #fff;
 }
+
+
+/* Desktop mini-player floating-window shortcut; never shown on touch/mobile layouts. */
+#miniFloatBtn[hidden] { display: none !important; }
+@media (max-width: 899px), (pointer: coarse) and (max-width: 1024px) {
+  #miniFloatBtn { display: none !important; }
+}
+@media (min-width: 900px) and (pointer: fine) {
+  #miniFloatBtn { flex: 0 0 auto; }
+  #miniFloatBtn:disabled { opacity: .4; pointer-events: none; }
+}

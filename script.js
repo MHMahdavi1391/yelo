@@ -683,6 +683,7 @@
       $('miniTitle').textContent = 'Nothing is playing';
       $('miniArtist').textContent = 'Select a song to start';
       $('miniPlay').disabled = $('openFull').disabled = $('miniLike').disabled = true;
+      if ($('miniFloatBtn')) $('miniFloatBtn').disabled = true;
       ['shuffleBtn','repeatBtn','downloadBtn'].forEach(id => { if ($(id)) $(id).disabled = true; });
       $('miniInfo').setAttribute('aria-disabled', 'true');
       ['miniCover','fullCover','displayCover'].forEach(id => setImage($(id), null));
@@ -700,6 +701,7 @@
     ['miniPlay', 'fullPlay', 'displayPlay'].forEach(id => { $(id).innerHTML = '<i class="fas ' + icon + '"></i>'; });
     if ($('fPlay')) $('fPlay').innerHTML = '<i class="fas ' + icon + '"></i>';
     $('miniPlay').disabled = $('openFull').disabled = $('miniLike').disabled = false;
+    if ($('miniFloatBtn')) $('miniFloatBtn').disabled = false;
     $('miniPlayer').classList.remove('empty'); syncFavoriteButtons();
     ['shuffleBtn','repeatBtn','downloadBtn'].forEach(id => { if ($(id)) $(id).disabled = false; });
     syncPlaybackModes();
@@ -1104,6 +1106,12 @@
     // Keep the launcher visible on desktop; report unsupported PiP only when clicked.
     floatButton.hidden = !isDesktopWithFinePointer();
     floatButton.onclick = openFloatingPlayer;
+  }
+  const miniFloatButton = $('miniFloatBtn');
+  if (miniFloatButton) {
+    // Mirror the full-player launcher, but expose it in the mini-player on desktop only.
+    miniFloatButton.hidden = !isDesktopWithFinePointer();
+    miniFloatButton.onclick = openFloatingPlayer;
   }
   // Song requests use the same EitaaYar iframe endpoint as the supplied working sample.
   // Note: this legacy URL-style API exposes the bot token in the public page source.
