@@ -953,7 +953,10 @@
     return isDesktopWithFinePointer() && !!window.documentPictureInPicture;
   }
   async function openFloatingPlayer() {
-    if (!isDesktopWithFinePointer()) return;
+    if (!isDesktopWithFinePointer()) {
+      alert('Floating Player is available on desktop browsers.');
+      return;
+    }
     if (!window.documentPictureInPicture) {
       alert('Floating Player requires a browser that supports Document Picture-in-Picture, such as a recent version of Chrome or Edge.');
       return;
@@ -1098,7 +1101,7 @@
       sync();
     } catch (error) {
       console.warn('YELO floating player unavailable:', error);
-      alert('Could not open the floating player. This browser may not support Document Picture-in-Picture.');
+      alert('Could not open the floating player: ' + (error && error.message ? error.message : 'Document Picture-in-Picture is unavailable.'));
     }
   }
   const floatButton = $('floatBtn');
@@ -1111,7 +1114,11 @@
   if (miniFloatButton) {
     // Mirror the full-player launcher, but expose it in the mini-player on desktop only.
     miniFloatButton.hidden = !isDesktopWithFinePointer();
-    miniFloatButton.onclick = openFloatingPlayer;
+    miniFloatButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      openFloatingPlayer();
+    });
   }
   // Song requests use the same EitaaYar iframe endpoint as the supplied working sample.
   // Note: this legacy URL-style API exposes the bot token in the public page source.
