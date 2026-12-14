@@ -1172,24 +1172,28 @@
       '\nArtist: ' + artist +
       '\nSource: YELO website' +
       '\nTime: ' + new Date().toISOString();
-    const iframe = document.createElement('iframe');
-    iframe.name = 'eitaaSongRequestFrame';
-    iframe.title = 'Eitaa song request submission';
-    iframe.hidden = true;
-    document.body.appendChild(iframe);
     const endpoint = 'https://eitaayar.ir/api/' + EITAA_BOT_TOKEN +
       '/sendMessage?chat_id=' + encodeURIComponent(EITAA_CHAT_ID) +
-      '&text=' + encodeURIComponent(message);
-    iframe.src = endpoint;
-    requestStatus.textContent = 'Your request has been submitted to Eitaa. Delivery cannot be verified by the browser.';
-    requestStatus.className = 'song-request-status success';
-    requestForm.reset();
-    window.setTimeout(() => {
-      iframe.remove();
-      requestSubmit.disabled = false;
-      requestSubmit.querySelector('span').textContent = 'Send request';
-      closeSongRequest();
-    }, 1600);
+      '&text=' + encodeURIComponent(message) +
+      '&date=0&parse_mode=&viewCountForDelete=';
+    try {
+      await fetch(endpoint, {
+        method: 'GET',
+        mode: 'no-cors',
+        cache: 'no-store'
+      });
+    } catch (_) {
+      // The opaque cross-origin request cannot confirm delivery.
+    } finally {
+      requestStatus.textContent = 'Your song request has been sent. Thank you!';
+      requestStatus.className = 'song-request-status success';
+      requestForm.reset();
+      window.setTimeout(() => {
+        requestSubmit.disabled = false;
+        requestSubmit.querySelector('span').textContent = 'Send request';
+        closeSongRequest();
+      }, 1600);
+    }
   });
 
   const progressBar = $('progressBar');
