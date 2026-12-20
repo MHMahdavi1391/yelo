@@ -2270,3 +2270,16 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .footer-brand{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 8px;direction:ltr;color:#ffe000;font-family:Audiowide, sans-serif;font-size:clamp(18px,3vw,26px);letter-spacing:.06em}
 .footer-brand img{width:48px;height:64px;object-fit:contain}
 @media(max-width:600px){.footer-brand{flex-direction:column;gap:8px}.footer-brand img{width:42px;height:56px}}
+
+/* Footer spacing and responsive brand lockup */
+.footer { padding: 48px 20px 120px; }
+.footer .song-request-trigger { margin: 28px auto 0; }
+.footer .footer-brand { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:16px; margin:40px auto 0; color:#ffe000; font-family:Audiowide,sans-serif; font-size:clamp(18px,3vw,26px); line-height:1.2; letter-spacing:.06em; }
+.footer .footer-brand img { display:block; width:48px; height:64px; object-fit:contain; flex:none; }
+.footer .footer-brand span { display:block; }
+@media(max-width:600px){
+  .footer { padding:48px 16px 110px; }
+  .footer .song-request-trigger { margin:24px auto 0; }
+  .footer .footer-brand { flex-direction:column; gap:14px; margin:36px auto 0; }
+  .footer .footer-brand img { width:42px; height:56px; }
+}
