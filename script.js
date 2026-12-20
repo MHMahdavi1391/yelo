@@ -3,7 +3,7 @@
   const REPO = 'MHMahdavi1391/yelo';
   const BRANCH = 'main';
   const MUSIC_DIR = 'music';
-  const FALLBACK_COVER = 'logo.jpg';
+  const FALLBACK_COVER = 'logo.svg';
   const AUDIO_EXTENSIONS = /\.(mp3|m4a|m4b|m4m|mp4|aac|flac|ogg|oga|opus|wav|webm|3gp|wma|aiff|aif)$/i;
   let songs = [], current = null, floatEl = null, isPlaying = false, selectedArtist = null;
   let playbackQueue = [];
